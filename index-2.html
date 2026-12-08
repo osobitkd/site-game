@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>CEZPLAYER.GG — Central Gamer</title>
+<style>
+:root{--bg:#080808;--panel:#111111;--panel2:#181818;--line:#303030;--blue:#d8d8d8;--blue2:#ffffff;--text:#f5f5f5;--muted:#a1a1a1;--shadow:0 18px 50px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#ffffff0d,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#070d17df;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.7px;font-size:18px}.brand-mark{width:36px;height:36px;flex:none}.brand-name{color:var(--text)}.brand-name span{color:#a8a8a8}
+.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}
+.menu-wrap{position:relative}
+.menu-toggle{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#151515;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.menu-toggle span{display:block;width:19px;height:2px;border-radius:3px;background:#eeeeee;transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.site-menu{position:absolute;right:0;top:50px;min-width:155px;padding:7px;background:#151515;border:1px solid #4a4a4a;border-radius:12px;box-shadow:var(--shadow);z-index:20}
+.site-menu[hidden]{display:none}
+.site-menu a{display:block;padding:11px 12px;border-radius:8px;color:#e0e0e0;font-size:13px}
+.site-menu a:hover{background:#292929;color:#fff}
+
+.pill{border:1px solid #4a4a4a;background:#202020;color:#e0e0e0;border-radius:99px;padding:7px 12px;font-size:11px;letter-spacing:.5px}
+.hero{padding:76px 0 52px;display:grid;grid-template-columns:1fr;align-items:center;gap:0}
+.eyebrow{color:var(--blue2);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,70px);line-height:.98;letter-spacing:-3.8px;margin:15px 0 18px;max-width:680px}
+h1 em{font-style:normal;color:var(--blue2)}
+.lead{color:var(--muted);max-width:510px;font-size:16px}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:11px 16px;color:var(--text);background:#191919;cursor:pointer;font-weight:700;font-size:13px;transition:.2s}
+.btn.primary{color:#090909;background:linear-gradient(135deg,#eeeeee,#bdbdbd);border-color:#ffffff;color:#090909;box-shadow:0 8px 25px #ffffff12}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.hero-card{min-height:260px;border:1px solid #4a4a4a;border-radius:20px;background:linear-gradient(145deg,#202020,#101010 68%);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#ffffff12;filter:blur(4px);right:-55px;top:-70px}
+.orbit{position:absolute;right:22px;top:30px;width:125px;height:125px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;color:#eeeeee;font-size:46px}
+.hero-card small{color:#c4c4c4;letter-spacing:1.5px;font-size:10px}.hero-card h2{font-size:25px;max-width:180px;line-height:1.12;margin-top:55px;position:relative;z-index:1}.hero-card p{color:#aaaaaa;font-size:12px;position:relative;z-index:1}
+section{padding:32px 0 45px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+h2.section-title{font-size:24px;letter-spacing:-.8px;margin:4px 0}.section-sub{color:var(--muted);font-size:13px;margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.filter{border:1px solid var(--line);color:var(--muted);background:transparent;border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:#292929;color:#f0f0f0;border-color:#2d70b4}
+.search{width:min(240px,100%);background:#0d1828;border:1px solid var(--line);color:white;border-radius:9px;padding:10px 12px;outline:none}.search:focus{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.project{background:linear-gradient(155deg,#102139,#0b1523);border:1px solid var(--line);border-radius:15px;padding:17px;min-height:225px;display:flex;flex-direction:column;transition:.22s;position:relative;overflow:hidden}
+.project:hover{transform:translateY(-4px);border-color:#888888;box-shadow:0 15px 35px #0004}
+.project-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.project-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;background:#292929;color:#eeeeee;font-size:19px;font-weight:800}
+.status{font-size:10px;color:#dedede;background:#202020;border:1px solid #505050;border-radius:99px;padding:5px 8px}
+.project h3{margin:18px 0 5px;font-size:17px}.project p{color:var(--muted);font-size:12px;margin:0 0 18px;max-width:95%}
+.project-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:#c8c8c8;font-size:11px}.open{background:none;border:0;color:#ffffff;cursor:pointer;padding:5px}
+.empty{display:none;color:var(--muted);padding:25px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:15px}.about-box{border:1px solid var(--line);background:#0c1726;border-radius:14px;padding:20px}.about-box h3{margin:0 0 8px;font-size:15px}.about-box p{color:var(--muted);font-size:13px;margin:0}
+footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#888888;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+dialog{background:#151515;color:var(--text);border:1px solid #2b527b;border-radius:16px;width:min(440px,calc(100% - 30px));padding:24px;box-shadow:var(--shadow)}
+dialog::backdrop{background:#02060bcc;backdrop-filter:blur(4px)}dialog h2{margin:0 0 8px}dialog p{color:var(--muted);font-size:13px}dialog .btn{margin-top:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1100px)}.nav{height:62px}.nav .pill{display:none}h1{letter-spacing:-2.5px}.hero{padding:48px 0 30px}.grid{grid-template-columns:1fr}.section-top{align-items:start;flex-direction:column}.search{width:100%}.about{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#inicio" aria-label="CEZPLAYER.GG — início">
+    <svg class="brand-mark" viewBox="0 0 44 44" role="img" aria-label="Símbolo CEZPLAYER">
+      <rect x="1" y="1" width="42" height="42" rx="12" fill="#f2f2f2"/>
+      <path d="M13 16h18a5 5 0 0 1 4.8 6.4l-1.2 4.1a3.5 3.5 0 0 1-5.8 1.5L25.5 25h-7l-3.3 3a3.5 3.5 0 0 1-5.8-1.5l-1.2-4.1A5 5 0 0 1 13 16Z" fill="#111"/>
+      <path d="M15 18.5v6M12 21.5h6M28.5 20.5h.1M32 23.5h.1" stroke="#f2f2f2" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">CEZPLAYER<span>.GG</span></span>
+  </a>
+  <div class="menu-wrap">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+    <nav class="site-menu" id="siteMenu" hidden><a href="#inicio">Início</a><a href="#projetos">Projetos</a></nav>
+  </div>
+  <span class="pill">GAMING • DEV</span>
+</div></header>
+<main>
+  <div class="wrap hero" id="inicio">
+    <div>
+      <div class="eyebrow">SEU ESPAÇO GAMER</div>
+      <h1>Ideias que viram<br><em>projetos.</em></h1>
+      <p class="lead">Uma central para acompanhar meus projetos, experiências e criações no universo dos games.</p>
+      <div class="actions"><a class="btn primary" href="#projetos">Explorar projetos ↘</a><a class="btn" href="#sobre">Conhecer a central</a></div>
+    </div>
+  </div>
+  <section class="wrap" id="projetos">
+    <div class="section-top"><div><div class="eyebrow">PORTFÓLIO</div><h2 class="section-title">Meus projetos</h2><p class="section-sub">Acompanhe o que estou criando.</p></div><input class="search" id="search" type="search" placeholder="Buscar projeto..." aria-label="Buscar projeto"></div>
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      <button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="jogo">Jogos</button><button class="filter" data-filter="ideia">Em desenvolvimento</button>
+    </div>
+    <div class="grid" id="projectGrid">
+      <article class="project" data-category="jogo" data-search="arena fps jogo tiro navegador multiplayer hud">
+        <div class="project-head"><div class="project-icon">⌖</div><span class="status">Em evolução</span></div>
+        <h3>ARENA FPS</h3><p>Um projeto de tiro em primeira pessoa com foco em movimentação, combate e personalização de HUD.</p>
+        <div class="project-foot"><span>Jogo • FPS</span><button class="open" data-title="ARENA FPS" data-desc="Protótipo de FPS com movimentação, combate, interface personalizável e melhorias contínuas." data-link="https://osobitkd.github.io/ARENA-fps/">Ver projeto ↗</button></div>
+      </article>
+      <article class="project" data-category="ideia" data-search="aplicativo anime catálogo assistir temporadas episódios">
+        <div class="project-head"><div class="project-icon">▶</div><span class="status">Ideia / planejamento</span></div>
+        <h3>Aplicativo de animes</h3><p>Uma ideia de aplicativo para organizar e explorar animes em uma interface simples.</p>
+        <div class="project-foot"><span>Aplicativo • Anime</span><button class="open" data-title="Aplicativo de animes" data-desc="Conceito de um aplicativo com catálogo, pesquisa e organização de animes. Ainda em fase de planejamento." data-link="">Detalhes ↗</button></div>
+      </article>
+      <article class="project" data-category="ideia" data-search="subway surfers backrooms mod mapa textura">
+        <div class="project-head"><div class="project-icon">▦</div><span class="status">Em desenvolvimento</span></div>
+        <h3>Subway Surfers: Backrooms</h3><p>Experimento de modificação visual para levar uma atmosfera de Backrooms ao mapa do jogo.</p>
+        <div class="project-foot"><span>Mod • Texturas</span><button class="open" data-title="Subway Surfers: Backrooms" data-desc="Projeto experimental para alterar as texturas do mapa e criar uma ambientação inspirada nas Backrooms." data-link="">Detalhes ↗</button></div>
+      </article>
+    </div>
+    <div class="empty" id="empty">Nenhum projeto encontrado. Tente outra busca.</div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> CEZPLAYER.GG</span><span>Feito para jogar, criar e evoluir.</span></div></footer>
+<dialog id="details"><button class="open" id="close" style="float:right">✕</button><div class="eyebrow">DETALHES DO PROJETO</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><a class="btn primary" id="modalLink" href="#" target="_blank" rel="noopener" hidden>Abrir projeto ↗</a><br><button class="btn" id="done">Fechar</button></dialog>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.project')], filters=[...document.querySelectorAll('.filter')], empty=document.getElementById('empty');let category='todos';
+function update(){const q=search.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const okCat=category==='todos'||card.dataset.category===category;const okText=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.hidden=!(okCat&&okText);if(!card.hidden)count++});empty.style.display=count?'none':'block'}
+filters.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));update()}));search.addEventListener('input',update);
+const modal=document.getElementById('details'), link=document.getElementById('modalLink');
+document.querySelectorAll('.open').forEach(btn=>{if(!btn.dataset.title)return;btn.addEventListener('click',()=>{document.getElementById('modalTitle').textContent=btn.dataset.title;document.getElementById('modalDesc').textContent=btn.dataset.desc;const url=btn.dataset.link;link.hidden=!url;if(url)link.href=url;modal.showModal()})});
+document.getElementById('close').onclick=()=>modal.close();document.getElementById('done').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+const menuToggle=document.getElementById('menuToggle'),siteMenu=document.getElementById('siteMenu');
+menuToggle.addEventListener('click',()=>{const isOpen=menuToggle.getAttribute('aria-expanded')==='true';menuToggle.setAttribute('aria-expanded',String(!isOpen));menuToggle.setAttribute('aria-label',isOpen?'Abrir menu':'Fechar menu');siteMenu.hidden=isOpen});
+siteMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{siteMenu.hidden=true;menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menu')}));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap')){siteMenu.hidden=true;menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menu')}});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
